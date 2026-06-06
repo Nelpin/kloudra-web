@@ -124,7 +124,7 @@ Para este proyecto Vite, el servidor debe recibir los archivos ya compilados. Po
 - Rama `main`: código fuente del proyecto.
 - Rama `hostinger`: contenido final generado desde `dist`, listo para publicarse en `/public_html`.
 
-### Preparar el repositorio local
+### Preparar el repositorio local.
 
 Ejecuta esto una sola vez dentro de `D:\Kloudra\App`:
 
