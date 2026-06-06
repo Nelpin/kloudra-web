@@ -117,7 +117,7 @@ La carpeta exacta depende del proveedor o configuración del servidor.
 
 ## Subir cambios con Git y Hostinger
 
-Hostinger permite desplegar un repositorio Git desde hPanel. Según la documentación de Hostinger, el flujo se configura desde `Websites` / `Sitios` -> `Manage` / `Administrar` -> `Git`, seleccionando la dirección del repositorio y la rama. Si dejas vacío el `Install Path`, Hostinger despliega en `/public_html`. El directorio de instalación debe estar vacío la primera vez.
+Hostinger permite desplegar un repositorio Git desde hPanel. El flujo se configura desde `Websites` / `Sitios` -> `Manage` / `Administrar` -> `Avanzado` -> `Git`, seleccionando la dirección del repositorio y la rama. Si dejas vacío el `Install Path` o `Root directory`, Hostinger despliega en `/public_html`. El directorio de instalación debe estar vacío la primera vez.
 
 Para este proyecto Vite, el servidor debe recibir los archivos ya compilados. Por eso el flujo recomendado es:
 
@@ -148,73 +148,109 @@ Ejemplo de URL:
 https://github.com/usuario/kloudra-web.git
 ```
 
-### Publicar una versión para Hostinger
-
-Cada vez que quieras subir cambios:
-
-1. Guarda los cambios en `main`.
-
-```bash
-git add .
-git commit -m "Describe el cambio"
-git push origin main
-```
-
-2. Genera el build.
-
-```bash
-npm.cmd run build
-```
-
-3. Crea o actualiza una rama `hostinger` con el contenido de `dist`.
-
-Forma recomendada:
-
-```bash
-powershell -ExecutionPolicy Bypass -File scripts\publish-hostinger.ps1
-```
-
-Si todavía no configuraste `origin`, puedes pasar la URL del repositorio:
-
-```bash
-powershell -ExecutionPolicy Bypass -File scripts\publish-hostinger.ps1 -RemoteUrl URL_DEL_REPOSITORIO
-```
-
-Forma manual equivalente:
-
-```bash
-mkdir .deploy-hostinger
-robocopy dist .deploy-hostinger /MIR
-cd .deploy-hostinger
-git init
-git branch -M hostinger
-git remote add origin URL_DEL_REPOSITORIO
-git add .
-git commit -m "Deploy Kloudra website"
-git push -f origin hostinger
-cd ..
-```
-
-Nota: `git push -f origin hostinger` reemplaza la rama de despliegue con el último build. No lo uses sobre `main`.
-
-### Configurar Hostinger
+### Configurar Hostinger una sola vez
 
 En hPanel:
 
 1. Entra a `Websites` / `Sitios`.
 2. Selecciona el sitio de Kloudra y abre `Manage` / `Administrar`.
-3. Busca `Git`.
-4. Agrega el repositorio remoto.
-5. Selecciona la rama `hostinger`.
-6. Deja `Install Path` vacío si quieres desplegar directamente en `/public_html`.
-7. Asegúrate de que `/public_html` esté vacío en la primera instalación.
-8. Activa `Auto Deployment` si quieres que Hostinger despliegue cada vez que hagas push a `hostinger`.
+3. Abre `Avanzado`.
+4. Entra a `Git`.
+5. Conecta tu cuenta de GitHub si Hostinger lo pide.
+6. Selecciona el repositorio remoto.
+7. Selecciona la rama `hostinger`.
+8. Deja `Install Path` o `Root directory` vacío para desplegar en `/public_html`.
+9. Asegúrate de que `/public_html` esté vacío en la primera instalación.
+10. Haz clic en `Deploy`.
+11. Activa `Auto Deployment` si quieres que Hostinger publique automáticamente cada push a `hostinger`.
 
-Después de eso, el flujo normal queda así:
+### Subir a Hostinger después de cada cambio
 
-```bash
-cd D:\Kloudra\App
+Usa estos comandos desde **CMD** en VS Code o Windows Terminal.
+
+1. Entra al proyecto.
+
+```cmd
+cd /d D:\Kloudra\App
+```
+
+2. Revisa los cambios pendientes.
+
+```cmd
+git status
+```
+
+3. Guarda los cambios en la rama `main`.
+
+```cmd
+git add .
+git commit -m "Describe el cambio"
+git push origin main
+```
+
+Si `git commit` responde `nothing to commit`, no hay cambios nuevos en el código fuente.
+
+4. Genera el build, crea/actualiza la rama `hostinger` y súbela al repositorio.
+
+```cmd
 powershell -ExecutionPolicy Bypass -File scripts\publish-hostinger.ps1
 ```
 
-Si Hostinger tiene caché o CDN activo, limpia la caché después del despliegue.
+Este script ejecuta internamente:
+
+- `npm.cmd run build`
+- copia `dist` a `.deploy-hostinger`
+- crea o actualiza la rama `hostinger`
+- hace `git push -f origin hostinger`
+
+5. En Hostinger, si tienes `Auto Deployment` activo, espera a que publique el cambio. Si no lo tienes activo, entra a `Avanzado` -> `Git` y presiona `Deploy` manualmente.
+
+6. Abre el sitio público en Chrome y verifica el cambio.
+
+Resumen rápido para cada cambio:
+
+```cmd
+cd /d D:\Kloudra\App
+git status
+git add .
+git commit -m "Describe el cambio"
+git push origin main
+powershell -ExecutionPolicy Bypass -File scripts\publish-hostinger.ps1
+```
+
+Si Hostinger tiene caché o CDN activo y no ves el cambio, limpia la caché después del despliegue.
+
+### Si el script falla por remoto faltante
+
+Verifica el remoto:
+
+```cmd
+git remote -v
+```
+
+Si no aparece `origin`, agrega la URL del repositorio:
+
+```cmd
+git remote add origin URL_DEL_REPOSITORIO
+git push -u origin main
+```
+
+También puedes pasar la URL directamente al script:
+
+```cmd
+powershell -ExecutionPolicy Bypass -File scripts\publish-hostinger.ps1 -RemoteUrl URL_DEL_REPOSITORIO
+```
+
+### Si Git muestra `dubious ownership`
+
+Ejecuta:
+
+```cmd
+git config --global --add safe.directory D:/Kloudra/App
+```
+
+Después repite:
+
+```cmd
+git status
+```
