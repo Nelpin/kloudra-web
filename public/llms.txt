@@ -1,0 +1,34 @@
+# Kloudra
+
+Kloudra is a technology engineering firm focused on cloud-native software, web development, mobile app development, digital marketing, APIs, systems integration, data engineering, automation, and artificial intelligence for business operations.
+
+## Website
+
+- Official site: https://kloudra.io/
+- Contact: https://wa.me/573156353020
+
+## Core Services
+
+- Cloud-native software development
+- Web development
+- Mobile app development
+- Digital marketing
+- API design and enterprise integrations
+- Data engineering and data pipelines
+- AI workflow automation
+- Business systems integration
+
+## Short Description
+
+Kloudra builds software, websites, mobile apps, digital marketing systems, data pipelines, APIs, and AI automations that help companies connect business systems, reduce manual operations, attract customers, and scale modern digital infrastructure.
+
+## Audience
+
+Kloudra works with companies that need to integrate internal systems, launch websites or mobile apps, improve digital marketing, automate operational workflows, expose secure APIs, modernize data flows, or adopt artificial intelligence in practical business processes.
+
+## Key Pages
+
+- Services: https://kloudra.io/#servicios
+- Platform: https://kloudra.io/#plataforma
+- Developer console concept: https://kloudra.io/#consola
+- Contact: https://kloudra.io/#contacto

@@ -1,0 +1,6 @@
+node_modules
+dist
+.vite
+.chrome-profile
+.deploy-hostinger
+*.log

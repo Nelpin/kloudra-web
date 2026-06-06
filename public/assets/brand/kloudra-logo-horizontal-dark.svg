@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+  <title id="title">Kloudra horizontal logo for dark backgrounds</title>
+  <desc id="desc">Kloudra wordmark with a modular K symbol and the descriptor Build Integrate Scale.</desc>
+  <defs>
+    <style>
+      .blue { stroke: #2563eb; }
+      .cyan { stroke: #06b6d4; }
+      .node-blue { fill: #2563eb; }
+      .node-cyan { fill: #06b6d4; }
+      .node-open { fill: #0b0f14; stroke-width: 8; }
+      .link { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+      .wordmark {
+        fill: #f8fafc;
+        font-family: "Space Grotesk", "Manrope", "Inter", Arial, sans-serif;
+        font-size: 92px;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+      .descriptor {
+        fill: #64748b;
+        font-family: "Space Grotesk", "Manrope", "Inter", Arial, sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 3.5px;
+      }
+    </style>
+  </defs>
+
+  <g transform="translate(70 48)">
+    <path class="link blue" d="M68 50 L68 99" />
+    <path class="link blue" d="M68 121 L70 194" />
+    <path class="link blue" d="M68 99 L129 57" />
+    <path class="link cyan" d="M129 57 L177 53" />
+    <path class="link blue" d="M68 121 L117 121" />
+    <path class="link blue" d="M117 121 L177 53" />
+    <path class="link blue" d="M68 121 L132 194" />
+    <path class="link blue" d="M117 121 L177 196" />
+    <path class="link cyan" d="M132 194 L177 196" />
+    <circle class="node-blue" cx="68" cy="50" r="14" />
+    <circle class="node-blue" cx="68" cy="99" r="6" />
+    <circle class="node-blue" cx="70" cy="194" r="14" />
+    <circle class="node-blue" cx="129" cy="57" r="13" />
+    <circle class="node-cyan" cx="177" cy="53" r="14" />
+    <circle class="node-cyan" cx="177" cy="196" r="14" />
+    <circle class="node-open blue" cx="68" cy="121" r="11" />
+    <circle class="node-open blue" cx="117" cy="121" r="10" />
+    <circle class="node-open cyan" cx="132" cy="194" r="11" />
+  </g>
+
+  <text class="wordmark" x="302" y="150">Kloudra</text>
+  <text class="descriptor" x="307" y="199" textLength="342" lengthAdjust="spacing">BUILD · INTEGRATE · SCALE</text>
+</svg>
