@@ -128,8 +128,8 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-GP4Vxxue.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DtUkEJAI.css">
+    <script type="module" crossorigin src="./assets/index-r9fMd-Tx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DPcfWeH5.css">
   </head>
   <body class="antialiased selection:bg-kloudra-blue selection:text-white">
     <canvas class="network-canvas" id="networkCanvas" aria-hidden="true"></canvas>
@@ -486,14 +486,18 @@
             Cuéntanos qué sistemas necesitas integrar y te devolvemos un mapa inicial de APIs, datos, automatizaciones y riesgos técnicos.
           </p>
         </div>
-        <form class="contact-form reveal">
+        <form class="contact-form reveal" action="/contact.php" method="post">
           <label>
             Nombre
-            <input type="text" name="name" placeholder="Tu nombre" autocomplete="name" />
+            <input type="text" name="name" placeholder="Tu nombre" autocomplete="name" required />
           </label>
           <label>
             Email
-            <input type="email" name="email" placeholder="tu@empresa.com" autocomplete="email" />
+            <input type="email" name="email" placeholder="tu@empresa.com" autocomplete="email" required />
+          </label>
+          <label class="honeypot-field" aria-hidden="true">
+            Sitio web
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
           </label>
           <label>
             Necesidad principal
@@ -509,7 +513,7 @@
           </label>
           <label>
             Contexto
-            <textarea name="message" rows="4" placeholder="Describe el sistema, fuente de datos o proceso que quieres mejorar."></textarea>
+            <textarea name="message" rows="4" placeholder="Describe el sistema, fuente de datos o proceso que quieres mejorar." required></textarea>
           </label>
           <button class="button button-primary glow-target" type="submit">
             <span>Enviar solicitud</span>
