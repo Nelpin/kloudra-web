@@ -206,6 +206,12 @@ svg {
   transform: translateY(-1px);
 }
 
+.button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+  transform: none;
+}
+
 .button-secondary:hover {
   border-color: rgba(76, 215, 246, 0.78);
   background: rgba(6, 182, 212, 0.12);
@@ -1029,6 +1035,14 @@ td {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: rgba(20, 25, 32, 0.78);
+}
+
+.honeypot-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .contact-form label {

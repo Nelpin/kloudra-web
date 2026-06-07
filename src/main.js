@@ -129,10 +129,37 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", closeNav);
 });
 
-document.querySelector(".contact-form").addEventListener("submit", (event) => {
+document.querySelector(".contact-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const form = event.currentTarget;
   const note = document.querySelector("[data-form-note]");
-  note.textContent = "Solicitud preparada. Conecta este formulario a tu CRM o endpoint para activar el envio.";
+  const submitButton = form.querySelector('button[type="submit"]');
+  const formData = new FormData(form);
+
+  note.textContent = "Enviando solicitud...";
+  submitButton.disabled = true;
+
+  try {
+    const response = await fetch(form.action, {
+      method: "POST",
+      body: formData,
+      headers: {
+        Accept: "application/json",
+      },
+    });
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.message || "No pudimos enviar la solicitud. Inténtalo de nuevo.");
+    }
+
+    form.reset();
+    note.textContent = "Solicitud enviada. Te responderemos pronto desde info@kloudra.io.";
+  } catch (error) {
+    note.textContent = error.message || "No pudimos enviar la solicitud. Inténtalo de nuevo.";
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 navToggle.addEventListener("click", toggleNav);

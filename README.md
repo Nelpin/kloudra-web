@@ -7,6 +7,7 @@ Sitio web corporativo de Kloudra construido como proyecto Vite con Tailwind CSS 
 - `index.html`: documento principal.
 - `src/main.js`: interacciones, canvas de red, navegación móvil y formulario.
 - `src/styles.css`: Tailwind v4, tokens de marca y estilos de componentes.
+- `public/contact.php`: endpoint del formulario de contacto. Envia solicitudes a `info@kloudra.io`.
 - `public/assets/brand`: logos, favicon e isotipo de Kloudra.
 - `public/assets/previews`: capturas de revisión.
 - `scripts/publish-hostinger.ps1`: build y publicación de la rama `hostinger` para Hostinger.
@@ -92,6 +93,39 @@ D:\Kloudra\App\dist
 ```
 
 Importante: al servidor se sube el contenido de `dist`, no `src`, `node_modules` ni los archivos de desarrollo.
+
+## Formulario de contacto
+
+El formulario de contacto envia los datos a:
+
+```text
+/contact.php
+```
+
+El archivo fuente está en:
+
+```text
+D:\Kloudra\App\public\contact.php
+```
+
+Vite copia ese archivo al build final dentro de `dist`, por eso queda disponible en el servidor como:
+
+```text
+https://kloudra.io/contact.php
+```
+
+El correo de destino configurado es:
+
+```text
+info@kloudra.io
+```
+
+Notas importantes:
+
+- El formulario solo enviará correos en Hostinger o en un servidor con PHP activo.
+- En local con `npm.cmd run dev`, el formulario puede mostrar error porque Vite no ejecuta PHP.
+- El endpoint usa `mail()` de PHP. Si Hostinger bloquea o limita `mail()`, hay que cambiarlo por SMTP autenticado.
+- El remitente se configura como `info@kloudra.io` y el email del visitante queda como `Reply-To`, para que puedas responder directamente desde el buzón.
 
 ## Subir al servidor
 
